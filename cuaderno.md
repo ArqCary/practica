@@ -110,3 +110,4 @@ Directorio de trabajo --> `git add` --> Staging area --> `git commit` --> Reposi
 `git add archivo` Pasa un archivo al staging.
 `git add .` Pasa todo lo que cambió en esta carpeta.
 `git commit -m "mensaje"` Toma la foto de lo que hay en staging y le da una descripción.
+## Lección 0.6 . Git: las tres zonas
