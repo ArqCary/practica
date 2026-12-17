@@ -1,0 +1,112 @@
+# Lección 0.1 Terminal
+
+## Moverse
+
+Comandos que permiten dar órdenes al computador desde la terminal:
+
+- `pwd` — dónde estoy
+- `ls` — qué hay
+- `cd` — moverme de lugar
+
+`cd` tiene algunos atajos:
+
+- `<nombre>` — se refiere al nombre del lugar al que quiero entrar
+- `..` — dice que quiero salir un lugar hacia arriba
+- `~` — este es para ir a la carpeta personal, es decir, a mi usuario
+- `-` — este es para ir al lugar donde estaba anteriormente, es decir, atrás
+- `.` — significa aquí, es el lugar donde estoy
+
+## Rutas
+
+- **Absoluta:** esta funciona desde el lugar donde esté y siempre empieza con `/` (es decir, desde la raíz).
+- **Relativa:** esta no empieza desde la raíz y permite entrar a lo que está en el lugar en el que estoy parado, es decir, a lo que se ve con `ls`.
+
+---
+
+# Lección 0.2 Crear, copiar, mover y borrar
+
+- `mkdir` — crear directorio
+- `mkdir -p` — crear cadena de carpetas (`-p` viene de _parents_)
+- `touch` — crea un archivo vacío
+- `cp` — copia un archivo
+- `cp -r` — copia un directorio con todo lo que contiene (`-r` es con todo lo que tiene adentro)
+- `mv` — mueve o renombra
+- `rm` — borra un archivo (no tiene papelera)
+- `rm -r` — borra un directorio con lo que contiene
+
+---
+
+# Lección 0.3 Ver, escribir y buscar texto
+
+- `echo` — imprime un texto en pantalla
+- `>` — manda salida a un archivo y reemplaza todo lo que había
+- `>>` — este también pero agrega la salida al final sin borrar lo que había
+- `cat` — muestra lo que tiene el archivo
+- `grep` — muestra solo las líneas que contiene una palabra (`-i` ignora mayúsculas, `-n` muestra el número de cada línea y `-w` busca la palabra completa, viene de _word_; se pueden juntar: `-in`)
+- `|` — lo que sale de un comando entra al siguiente (tubería)
+
+---
+
+# Lección 0.5 Node y npm
+
+_(0.4 saltada, ya la conocemos: es VS Code)._
+
+- `node -v` / `npm -v` — muestra la versión
+- `node archivo.js` — ejecuta archivo de JavaScript
+- `npm init -y` — crea `package.json`, la ficha del proyecto (`-y` acepta todo por defecto)
+- `npm install paquete` — descarga un paquete y lo anota en `dependencies`
+- `npm install -D paquete` — igual, pero lo anota en `devDependencies` (solo sirve mientras desarrollas)
+- `npm install` — descarga todo lo que diga `package.json`
+- `npx paquete` — ejecuta un paquete instalado
+- `npm run nombre` — ejecuta un script de `package.json`
+
+## Al instalar
+
+| Se crea             | Para qué                                                                                   |
+| :------------------ | :----------------------------------------------------------------------------------------- |
+| `node_modules/`     | La carpeta donde quedan los paquetes descargados (pesa mucho, por eso nunca se sube a Git) |
+| `package.json`      | Anota qué paquetes usa el proyecto                                                         |
+| `package-lock.json` | Anota la versión exacta de cada uno para que en cualquier PC quede igual                   |
+
+El `package.json` es la receta que dice qué necesita el proyecto; por ende, `node_modules/` se puede eliminar, ya que en la analogía son los ingredientes que se pueden volver a comprar con `npm install`.
+
+Los scripts son atajos inventados y se ven así:
+
+```json
+"scripts": {
+  "saludar": "node hola.js"
+}
+```
+
+Este se ejecutaría con `npm run saludar`. De los scripts, solo dos no usan el `run`: `npm start` y `npm test`.
+
+---
+
+# Lección 6 Git: las tres zonas
+
+git guarda fotos del proyecto mediante commits, es semejante a un punto de guardado en un videojuego que permite volver a ese punto en cualquier momento
+
+## Zonas
+
+| Zona                               | Qué es                                                        |
+| :--------------------------------- | :------------------------------------------------------------ |
+| Directorio de trabajo              | mis archivos locales                                          |
+| Staging area (área de preparación) | Lo que elegí poner en la próxoma foto                         |
+| Repositorio                        | Todas las fotos guardadas (viven en la carpeta oculta `.git`) |
+
+Los cambios (fotos) pasan de una zona a otra por medio de dos comandos:
+Directorio de trabajo --> `git add` --> Staging area --> `git commit` --> Repositorio
+
+## Comandos
+
+`git init` Convierte el directorio en un repositorio (crea `.git`)
+`git status` Dice que cambió y en que zona está cada cosa (te muestra cada archivo en uno de los siguientes estados):
+
+- `Untracked files` Archivo nuevo que git aún no sigue
+- `Changes not staged for commit` Archivo que git sigue, modificado pero sin add
+- `Changes to be committed` Está en staging, listo para la foto
+- `nothing to commit, working tree clean` Todo está guardado
+
+`git add archivo` Pasa un archivo al staging.
+`git add .` Pasa todo lo que cambió en esta carpeta.
+`git commit -m "mensaje"` Toma la foto de lo que hay en staging y le da una descripción.

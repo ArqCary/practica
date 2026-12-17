@@ -1,0 +1,22 @@
+{
+  "name": "leccion-05",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "saludar": "node hola.js",
+    "vaca": "cowsay Muuu",
+    "formato": "prettier --write ../../cuaderno.md"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cowsay": "^1.6.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}
