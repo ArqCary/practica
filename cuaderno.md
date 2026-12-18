@@ -110,3 +110,28 @@ Directorio de trabajo --> `git add` --> Staging area --> `git commit` --> Reposi
 `git add archivo` Pasa un archivo al staging.
 `git add .` Pasa todo lo que cambió en esta carpeta.
 `git commit -m "mensaje"` Toma la foto de lo que hay en staging y le da una descripción.
+
+## Lección 0.7 . Ver el historial y escribir buenos commits
+
+`git log` Todas las fotos con código, autor, fecha y mensaje (puede abrir visor, la terminal queda atrapada y se sale con la tecla q)
+`git log --oneline` Lo mismo pero una foto por línea
+`git diff` Lo que cambie pero aún no pasa a la zona staging
+`git diff --staged` lo que está en el staging listo para la foto
+`git show` Que cambió en la última foto
+`git show 8519c46` Que cambió en esa foto en específico
+`git show --stat` Solo qué archivos cambiaron y cuántas líneas
+
+`HEAD` es la foto donde estoy parado, `HEAD~1` la anterior, `HEAD~2` la de antes
+
+## Conventional commits
+
+`feat` Agrega algo nuevo que el usuario puede usar
+`fix` Corrige un error
+`docs` Solo documentación
+`style` Formato, no cambia lo que hace el código
+`refactor` Reorganiza el código sin cambiar lo que hace
+`test` Agrega o corrige pruebas
+`chore` Mantenimiento: instala paquetes, configura herramientas ...
+
+Los mensajes se escriben en imperativo: agrega, corrige, elimina ...
+Una linea
