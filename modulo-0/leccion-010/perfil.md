@@ -1,5 +1,5 @@
 Nombre: Carlos
 Edad: 31
-Ciudad: Copacabana
+Ciudad: Medellín
 Estudio: Ingeniería de Software
-Meta: primer empleo
+Meta: primer empleo como ingeniro
