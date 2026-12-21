@@ -4,17 +4,17 @@
 
 Comandos que permiten dar órdenes al computador desde la terminal:
 
-- `pwd` — dónde estoy
-- `ls` — qué hay
-- `cd` — moverme de lugar
+- `pwd` dónde estoy
+- `ls` qué hay
+- `cd` moverme de lugar
 
-`cd` tiene algunos atajos:
+## `cd` tiene algunos atajos:
 
-- `<nombre>` — se refiere al nombre del lugar al que quiero entrar
-- `..` — dice que quiero salir un lugar hacia arriba
-- `~` — este es para ir a la carpeta personal, es decir, a mi usuario
-- `-` — este es para ir al lugar donde estaba anteriormente, es decir, atrás
-- `.` — significa aquí, es el lugar donde estoy
+- `<nombre>` se refiere al nombre del lugar al que quiero entrar
+- `..` dice que quiero salir un lugar hacia arriba
+- `~` este es para ir a la carpeta personal, es decir, a mi usuario
+- `-` este es para ir al lugar donde estaba anteriormente, es decir, atrás
+- `.` significa aquí, es el lugar donde estoy
 
 ## Rutas
 
@@ -25,25 +25,25 @@ Comandos que permiten dar órdenes al computador desde la terminal:
 
 # Lección 0.2 Crear, copiar, mover y borrar
 
-- `mkdir` — crear directorio
-- `mkdir -p` — crear cadena de carpetas (`-p` viene de _parents_)
-- `touch` — crea un archivo vacío
-- `cp` — copia un archivo
-- `cp -r` — copia un directorio con todo lo que contiene (`-r` es con todo lo que tiene adentro)
-- `mv` — mueve o renombra
-- `rm` — borra un archivo (no tiene papelera)
-- `rm -r` — borra un directorio con lo que contiene
+- `mkdir` crear directorio
+- `mkdir -p` crear cadena de carpetas (`-p` viene de _parents_)
+- `touch` crea un archivo vacío
+- `cp` copia un archivo
+- `cp -r` copia un directorio con todo lo que contiene (`-r` es con todo lo que tiene adentro)
+- `mv` mueve o renombra
+- `rm` borra un archivo (no tiene papelera)
+- `rm -r` borra un directorio con lo que contiene
 
 ---
 
 # Lección 0.3 Ver, escribir y buscar texto
 
-- `echo` — imprime un texto en pantalla
-- `>` — manda salida a un archivo y reemplaza todo lo que había
-- `>>` — este también pero agrega la salida al final sin borrar lo que había
-- `cat` — muestra lo que tiene el archivo
-- `grep` — muestra solo las líneas que contiene una palabra (`-i` ignora mayúsculas, `-n` muestra el número de cada línea y `-w` busca la palabra completa, viene de _word_; se pueden juntar: `-in`)
-- `|` — lo que sale de un comando entra al siguiente (tubería)
+- `echo` imprime un texto en pantalla
+- `>` manda salida a un archivo y reemplaza todo lo que había
+- `>>` este también pero agrega la salida al final sin borrar lo que había
+- `cat` muestra lo que tiene el archivo
+- `grep` muestra solo las líneas que contiene una palabra (`-i` ignora mayúsculas, `-n` muestra el número de cada línea y `-w` busca la palabra completa, viene de _word_; se pueden juntar: `-in`)
+- `|` lo que sale de un comando entra al siguiente (tubería)
 
 ---
 
@@ -51,14 +51,14 @@ Comandos que permiten dar órdenes al computador desde la terminal:
 
 _(0.4 saltada, ya la conocemos: es VS Code)._
 
-- `node -v` / `npm -v` — muestra la versión
-- `node archivo.js` — ejecuta archivo de JavaScript
-- `npm init -y` — crea `package.json`, la ficha del proyecto (`-y` acepta todo por defecto)
-- `npm install paquete` — descarga un paquete y lo anota en `dependencies`
-- `npm install -D paquete` — igual, pero lo anota en `devDependencies` (solo sirve mientras desarrollas)
-- `npm install` — descarga todo lo que diga `package.json`
-- `npx paquete` — ejecuta un paquete instalado
-- `npm run nombre` — ejecuta un script de `package.json`
+- `node -v` / `npm -v` muestra la versión
+- `node archivo.js` ejecuta archivo de JavaScript
+- `npm init -y` crea `package.json`, la ficha del proyecto (`-y` acepta todo por defecto)
+- `npm install paquete` descarga un paquete y lo anota en `dependencies`
+- `npm install -D paquete` igual, pero lo anota en `devDependencies` (solo sirve mientras desarrollas)
+- `npm install` descarga todo lo que diga `package.json`
+- `npx paquete` ejecuta un paquete instalado
+- `npm run nombre` ejecuta un script de `package.json`
 
 ## Al instalar
 
@@ -111,6 +111,8 @@ Directorio de trabajo --> `git add` --> Staging area --> `git commit` --> Reposi
 `git add .` Pasa todo lo que cambió en esta carpeta.
 `git commit -m "mensaje"` Toma la foto de lo que hay en staging y le da una descripción.
 
+---
+
 ## Lección 0.7 Ver el historial y escribir buenos commits
 
 `git log` Todas las fotos con código, autor, fecha y mensaje (puede abrir visor, la terminal queda atrapada y se sale con la tecla q)
@@ -135,11 +137,15 @@ Directorio de trabajo --> `git add` --> Staging area --> `git commit` --> Reposi
 
 Los mensajes se escriben en imperativo: agrega, corrige, elimina ...
 
+---
+
 # Lección 0.8 Qué no se sube: .gitignore y .gitattributes
 
 Hay archivos que nuca deberían subirse al repo, ya sea porque guardan secretos como `.env` o porque no es necesario subirlos como `node_modules`, para esto se usa el `.gitignore` poniendo en cada linea los archivos o directorios que no deben subirse. Este mismo si se sube al repo para que quien trabaje en el sepa que no debe subir. `git status --ignored`, muestra que se está ignorando
 
 Ahora, .gitattributes no fue muy explicado pero una de las cosas para las que sirve es para arreglar el mensaje de error que da la terminal `LF will be repllaced by CRLF`, básicamente un error por la diferente configuración de salto de línea de los sistemas operativos
+
+---
 
 # Lección 0.9 Ramas
 
@@ -161,3 +167,23 @@ Básicamente existe una rama principal la cual es main en nuestro caso, de esa r
 
 - Lo que no tenga commit viaja conmigo por ende la regla es **antes de cambiar de rama** `git status` debe decir `wonking tree clean` para no generar confusiones
 - Para juntar x en main, primero se para en main y luego se usa `git merge x`
+
+---
+
+# Lección 0.10 Conflictos
+
+Git combina los cambios solo pero un conflicto se efectúa cuando en dos ramas que se están juntando se tocaron las mimas líneas de un mismo archivo, no es que sea un error grave, solo es cuestion de tomar la desición de lo que se debe quedar, en el archivo git lo marca así:
+
+`<<<<<<< HEAD` Empieza la version de la rama en la que estoy parado\
+`Color favorito: verde`\
+`=======` Separa las dos versiones\
+`Color favorito: rojo` Termina la version de la rama que estoy juntando\
+`>>>>>>> rama-rojo`
+
+## Como se resuelve:
+
+1.  Se abre el archivo y se deja la versiojn que se quiere, una, otra o uan convinación
+2.  Se deben borrar las líneas macrcadas, es decir donde empieza, la separación y donde termina, para tener en cuenta vs code ayuda poniendo estás opciones encima: accept current, accept incoming o accept both, esta última conserva las dos versiones
+3.  Es buno comprobar que no haya quedado nada con `grep -n"<<<<<<<" archivo` esto no debería mostrar nada
+4.  Luego `git add` y `git commit` sin mensaje porque el mensaje ya viene escrito, solo se guarda y se cierra la pestaña
+5.  En caso de enredo `git merge --abort` cancela el merge y deja todo como estába
