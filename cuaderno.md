@@ -223,4 +223,4 @@ EL repo tiene dos instancias, la local y la online la local vieve en mis archivo
 `git pull` Descarga y de una vez junta lo nuevo en mi rama, es `fetch` + `merge`
 `git clone URL` Descarga el repo completo de GitHub en una carpeta nueva
 
-origin/main es la foto que mi computador tiene diciendo como está main en GitHub. esta solo se actualiza cuando hago `fetch` o `pull`. Por esto `git status` puede decir "up to date" aunque en GitHub haya cambios nuevos, com para con la última vez que preguntó, no con ahora
+origin/main es la foto que mi computador tiene diciendo como está main en GitHub. esta solo se actualiza cuando hago `fetch` o `pull`. Por esto `git status` puede decir "up to date" aunque en GitHub haya cambios nuevos, compara con la última vez que preguntó, no con ahora
