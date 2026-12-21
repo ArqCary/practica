@@ -1,5 +1,5 @@
-Nombre: Carlos
+Nombre: Andrés
 Edad: 31
 Ciudad: Copacabana
 Estudio: Ingeniería de Software
-Meta: primer empleo
+Meta: Segundo empleo
