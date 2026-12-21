@@ -189,3 +189,5 @@ Git combina los cambios solo pero un conflicto se efectúa cuando en dos ramas q
 5.  En caso de enredo `git merge --abort` cancela el merge y deja todo como estába
 
 **Los conflictos solo suceden siempre y cuando un commit después de la creación de la rama toca la misma línea, es decir si el cambio de esa línea se hizo antes de que esa rama existiera, no hay problema pero si esa línea se cambia en main y la rama también la cambio ahí es cuando se crea el conflicto**
+
+Conflicto
