@@ -1,5 +1,5 @@
 Nombre: Andrés
 Edad: 31
-Ciudad: Copacabana
+Ciudad: Medellín
 Estudio: Ingeniería de Software
-Meta: Segundo empleo
+Meta: primer empleo como ingeniro
