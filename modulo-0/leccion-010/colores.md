@@ -1,1 +1,1 @@
-Color favorito: verde
+Color favorito: rojo y verde
