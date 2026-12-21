@@ -82,7 +82,7 @@ Este se ejecutaría con `npm run saludar`. De los scripts, solo dos no usan el `
 
 ---
 
-# Lección 6 Git: las tres zonas
+# Lección 0.6 Git: las tres zonas
 
 git guarda fotos del proyecto mediante commits, es semejante a un punto de guardado en un videojuego que permite volver a ese punto en cualquier momento
 
@@ -111,7 +111,7 @@ Directorio de trabajo --> `git add` --> Staging area --> `git commit` --> Reposi
 `git add .` Pasa todo lo que cambió en esta carpeta.
 `git commit -m "mensaje"` Toma la foto de lo que hay en staging y le da una descripción.
 
-## Lección 0.7 . Ver el historial y escribir buenos commits
+## Lección 0.7 Ver el historial y escribir buenos commits
 
 `git log` Todas las fotos con código, autor, fecha y mensaje (puede abrir visor, la terminal queda atrapada y se sale con la tecla q)
 `git log --oneline` Lo mismo pero una foto por línea
@@ -134,3 +134,9 @@ Directorio de trabajo --> `git add` --> Staging area --> `git commit` --> Reposi
 `chore` Mantenimiento: instala paquetes, configura herramientas ...
 
 Los mensajes se escriben en imperativo: agrega, corrige, elimina ...
+
+# Lección 0.8 Qué no se sube: .gitignore y .gitattributes
+
+Hay archivos que nuca deberían subirse al repo, ya sea porque guardan secretos como `.env` o porque no es necesario subirlos como `node_modules`, para esto se usa el `.gitignore` poniendo en cada linea los archivos o directorios que no deben subirse. Este mismo si se sube al repo para que quien trabaje en el sepa que no debe subir. `git status --ignored`, muestra que se está ignorando
+
+Ahora, .gitattributes no fue muy explicado pero una de las cosas para las que sirve es para arreglar el mensaje de error que da la terminal `LF will be repllaced by CRLF`, básicamente un error por la diferente configuración de salto de línea de los sistemas operativos
