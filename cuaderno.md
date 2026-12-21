@@ -208,3 +208,7 @@ Como equivocarse es inebitable, git tiene varias maneras de remediar los errores
 `git rm --cached archivo` En caso de que un archivo ya tenga commit y lo queramos poner en gitignore, claro siempre y cuando después lo pongamos en `.gitignore`
 
 Tanto `--amend` como `reset` son delicados porque reescriben el historial y es conveniente usarlos solo cuando no se ha subido nada a la nube aún, para lo que ya se subió es mejor usar revert ya que no mueve el hitorial
+
+---
+
+https://github.com/ArqCary/practica.git
