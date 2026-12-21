@@ -190,4 +190,21 @@ Git combina los cambios solo pero un conflicto se efectúa cuando en dos ramas q
 
 **Los conflictos solo suceden siempre y cuando un commit después de la creación de la rama toca la misma línea, es decir si el cambio de esa línea se hizo antes de que esa rama existiera, no hay problema pero si esa línea se cambia en main y la rama también la cambio ahí es cuando se crea el conflicto**
 
-Pequeño conflicto
+---
+
+# Lección 0.11 Deshacer cambios
+
+Como equivocarse es inebitable, git tiene varias maneras de remediar los errores que podamos tener, estas son algunas de ellas:
+
+`git restore archivo` Si modificaste un archivo y quieres dejarlo como en la última foto, mis cambios se pierden
+`git restore --steged archivo` Esto es en el caso de haber hecho add de algo que no quería poner en staging, aquí los archivos vuelven al directorio de trabajo
+`git commit --amend -m "nuevo mensaje"` En caso de que el último commit tenga el mensaje errado, se remplaza el último commit
+`git add archivo` luego `git commit --amend --no-edit` En caso de que al último commit le haya faltado un archivo, se agrega al último commit con el mismo mensaje
+`git reset soft HEAD~1` En caso de querer deshacer el último commit pero dejando los cambios en el staging area
+`git reset HEAD~1` Este es el modo por defecto que sería _mixed_ y se usa en caso de querer deshacer el último commit y dejar los cambios pero sin add, es decir quedan en el directorio de trabajo
+`git reset --hard HEAD~1` Este si borra el último commit y sus cambios y los elimina del todo, es decir se pierden
+`git revert código` En caso de que el commit ya se haya subido y se quiera deshacer, lo que hace es crear una foto nueva que hace lo contrario, este no rompe el historial del repo
+`git stash` luego `git stash pop` En caso de necesitar guardar cambios a medias para hacer algo en otra rama por ejemplo, estos se guardan en una caja y luego vuelven con `pop`, también con `list` se puede ver el listado de lo que etsá en stash
+`git rm --cached archivo` En caso de que un archivo ya tenga commit y lo queramos poner en gitignore, claro siempre y cuando después lo pongamos en `.gitignore`
+
+Tanto `--amend` como `reset` son delicados porque reescriben el historial y es conveniente usarlos solo cuando no se ha subido nada a la nube aún, para lo que ya se subió es mejor usar revert ya que no mueve el hitorial
