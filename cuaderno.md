@@ -211,4 +211,16 @@ Tanto `--amend` como `reset` son delicados porque reescriben el historial y es c
 
 ---
 
-https://github.com/ArqCary/practica.git
+# Lección 0.12 Subir y bajar cambios
+
+EL repo tiene dos instancias, la local y la online la local vieve en mis archivos locales y la online, tambnien conocida como remota y dicha por costumbre origin vive en GitHub, estos son algunos comandos para mover de un lado a otro:
+
+`git remote add origin URL` Conecta el repo local con el origin
+`git remote -v` Muestra a que remoto estoy conectado
+`git push -u origin main` Sube las fotos de main. La `-u` hace que git recuerde el destino
+`git push` Sube las fotos siempr ey cuando ya haya usado `-u`
+`git fetch` Descarga lo nuevo del remoto, pero no toca mis archivos
+`git pull` Descarga y de una vez junta lo nuevo en mi rama, es `fetch` + `merge`
+`git clone URL` Descarga el repo completo de GitHub en una carpeta nueva
+
+origin/main es la foto que mi computador tiene diciendo como está main en GitHub. esta solo se actualiza cuando hago `fetch` o `pull`. Por esto `git status` puede decir "up to date" aunque en GitHub haya cambios nuevos, com para con la última vez que preguntó, no con ahora
