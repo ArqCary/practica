@@ -140,3 +140,24 @@ Los mensajes se escriben en imperativo: agrega, corrige, elimina ...
 Hay archivos que nuca deberían subirse al repo, ya sea porque guardan secretos como `.env` o porque no es necesario subirlos como `node_modules`, para esto se usa el `.gitignore` poniendo en cada linea los archivos o directorios que no deben subirse. Este mismo si se sube al repo para que quien trabaje en el sepa que no debe subir. `git status --ignored`, muestra que se está ignorando
 
 Ahora, .gitattributes no fue muy explicado pero una de las cosas para las que sirve es para arreglar el mensaje de error que da la terminal `LF will be repllaced by CRLF`, básicamente un error por la diferente configuración de salto de línea de los sistemas operativos
+
+# Lección 0.9 Ramas
+
+Básicamente existe una rama principal la cual es main en nuestro caso, de esa rama se hacen copias, esas copias avanzan más pero no modifican la principal hasta que se fusione, eso son las ramas
+
+`git branch` Lista las ramas, la que tiene \* es en donde estoy
+`git switch -c nombre` Crea una rama y se pasa a ella
+`git switch nombre` Se pasa a una rama que ya existe
+`git merge nombre` Trae a la rama en la que estás los cambios de la rama nombre
+`git branch -d nombre` Borra una rama que ya se juntó
+`git logg --oneline --graph --all` Dibuja todas las ramas y sus fotos
+
+## Formas de juntar ramas:
+
+**Fast-forward**: se usa cuando main no tuvo fotos nuevas mientras trabajaba en la otra rama es decir se quedó quieta, y lo que hace git es mover main hacia adelante, esto no crea fotos nuevas
+**Merge commit**: Es cuando las dos ramas, main y la nueva si tuvieron fotos nuevas, lo que hace git es crear una foto nueva que une las dos líneas, esto abre el editor para poner su mensaje
+
+## Reglas de oro
+
+- Lo que no tenga commit viaja conmigo por ende la regla es **antes de cambiar de rama** `git status` debe decir `wonking tree clean` para no generar confusiones
+- Para juntar x en main, primero se para en main y luego se usa `git merge x`
