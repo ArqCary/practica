@@ -187,3 +187,5 @@ Git combina los cambios solo pero un conflicto se efectúa cuando en dos ramas q
 3.  Es buno comprobar que no haya quedado nada con `grep -n"<<<<<<<" archivo` esto no debería mostrar nada
 4.  Luego `git add` y `git commit` sin mensaje porque el mensaje ya viene escrito, solo se guarda y se cierra la pestaña
 5.  En caso de enredo `git merge --abort` cancela el merge y deja todo como estába
+
+**Los conflictos solo suceden siempre y cuando un commit después de la creación de la rama toca la misma línea, es decir si el cambio de esa línea se hizo antes de que esa rama existiera, no hay problema pero si esa línea se cambia en main y la rama también la cambio ahí es cuando se crea el conflicto**
