@@ -42,7 +42,7 @@ Comandos que permiten dar órdenes al computador desde la terminal:
 - `>` manda salida a un archivo y reemplaza todo lo que había
 - `>>` este también pero agrega la salida al final sin borrar lo que había
 - `cat` muestra lo que tiene el archivo
-- `grep` muestra solo las líneas que contiene una palabra (`-i` ignora mayúsculas, `-n` muestra el número de cada línea y `-w` busca la palabra completa, viene de _word_; se pueden juntar: `-in`)
+- `grep` muestra solo las líneas que contiene una palabra (`-i` ignora mayúsculas, `-n` muestra el número de cada línea y `-w` busca la palabra completa, viene de _word_; se pueden juntar: `-in`, `-c` sirve para que cuente, es decir que nos diga un número, cuenta las líneas en vez de mostrarlas)
 - `|` lo que sale de un comando entra al siguiente (tubería)
 
 ---
@@ -248,3 +248,41 @@ Después de mergear un pr, la rama se limpia así en local y en el repo
 `git branch -a` Lista todas las ramas, incluídas las de GitHub (remotes/origin/...)
 
 ---
+
+# Lección 0.14 Issues, historias de usuario, tablero y README
+
+Esta lección se enfoca en como se organiza el trabajo, esto nos ayuda a saber que hay que hacer y más si trabajamos en equipo, esto se hace por medio de:
+
+## Issue
+
+Esta es una tarjeta en GitHub la cual corresponde a una tarea, una idea o un error, está compuesta de un número (#1, #2, ...), etiquetas (labels) y una descripción. Si en la descripción de un PR escribo Closes #1, el issue se cierra cuando se junta el PR
+
+## Historias de Usuario
+
+Son la forma de escribir una funcionalidad desde el punto de vista de quien la usa y esta debe contestar las preguntas Como[quién], quiero[qué], para[para qué]. Estas siempre deben ir acompañadas de criteriosa de aceptación los cuales son condiciones que se deben aprobar para saber si la hitoria está terminada; las hu se ven así:
+
+Como persona buscando empleo, quiero registrar una vacante a la que me postulé, para no perder de vista a qué empresas apliqué
+
+Criterios de aceptación:
+
+- Puedo guardar el cargo, la empresa, el enlace y la fecha
+- Si falta el cargo o la empresa, no me deja guardar y me dice qué falta
+- La vacante aparece de primera en mi lista
+
+Un criterio como "que funcione" no sirve porque no se puede comprobar
+
+## GitHub Projects
+
+Esta es una herramienta que nos permite organizar nuestro trabajo, la que nos interesa en este caso es el tablero kanban que nos permite avanzar tareas (Issues) entre estados como Todo, In progress y Done
+
+## README
+
+Este es la portada de un proyecto, es lo primero que ve alguien que visita nuestro repo y se escribe en markdown, estos son algunos estilos de este:
+
+- `# Título` y `## Subtítulo` Son títulos de diferente tamaño
+- `- elemento` Lista con viñetas
+- ``Código dentro de una línea
+- Tres comillas invertidas antes y después Un bloque de código
+- `[texto](https://enlace)`Un enlace
+- `- [ ] tarea`Una casilla para marcar
+- `| A | B |`y debajo`| --- | --- |` Una tabla
