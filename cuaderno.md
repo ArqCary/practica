@@ -246,3 +246,5 @@ Después de mergear un pr, la rama se limpia así en local y en el repo
 `git branch -d rama` elimina la rama del pc
 `git fetch --prune` Borra las referencias a ramas que ya no existen en GitHub
 `git branch -a` Lista todas las ramas, incluídas las de GitHub (remotes/origin/...)
+
+---
