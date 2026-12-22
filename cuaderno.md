@@ -224,3 +224,25 @@ EL repo tiene dos instancias, la local y la online la local vieve en mis archivo
 `git clone URL` Descarga el repo completo de GitHub en una carpeta nueva
 
 origin/main es la foto que mi computador tiene diciendo como está main en GitHub. esta solo se actualiza cuando hago `fetch` o `pull`. Por esto `git status` puede decir "up to date" aunque en GitHub haya cambios nuevos, compara con la última vez que preguntó, no con ahora
+
+---
+
+# Lección 0.13 Pull request y main protegida
+
+En una empresa los cambios no se suben directamente a main, en realidad cada cambio se hace en su propia rama y estas ramás se piden mergearon por una especie de permiso por medio de las pull request las cuales las debe revisar una persona que comenta, o jusnta si todo está bien, esto se ve así:
+
+rama nueva -> commits -> push -> abrir PR -> revisión -> merge en GitHub -> en mi PC: switch main + pull + borrar la rama
+
+Para que nadie se salte este flujo hay una herramienta de GitHub llamada roleset que impide que se hagan push directos a esta rama, esto funciona en las gratuitas si el repo es público, de lo contrario no
+
+## Un buen PR tiene:
+
+- Título con conventional commits: docs: agrega apuntes de la lección 0.12
+- Descripción con tres partes qué cambia, porqué y cómo revisarlo
+
+Después de mergear un pr, la rama se limpia así en local y en el repo
+
+`git switch main` y `git pull` Trae a main el merge que se hixo en GitHub
+`git branch -d rama` elimina la rama del pc
+`git fetch --prune` Borra las referencias a ramas que ya no existen en GitHub
+`git branch -a` Lista todas las ramas, incluídas las de GitHub (remotes/origin/...)
