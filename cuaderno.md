@@ -286,3 +286,36 @@ Este es la portada de un proyecto, es lo primero que ve alguien que visita nuest
 - `[texto](https://enlace)`Un enlace
 - `- [ ] tarea`Una casilla para marcar
 - `| A | B |`y debajo`| --- | --- |` Una tabla
+
+---
+
+# Lección 1.1 Ejecutar JavaScript y leer errore
+
+JavaScript es el lenguaje que vamos a usar en todo el curso tanto en el frontend como en el backend, el encargado de ejecutarlo en nuestro pc es Node. Las instrucciones se ponen en un archivo con la extension .js y Node las ejecuta de arriba hacia abajo una por una
+
+## Mostrar algo en la terminal
+
+`console.log("Hola");` Imprime un texto (va entre comillas)
+`console.log(2027)` Inprime un número (va sin comillas)
+`console.log("Año:", 2027)` Varios valores separados por coma, los junta con un espacio
+`console.log()` Línea en blanco
+
+## Comentarios para personas
+
+`//` comentario de una línea
+`/**/` comentario de dos líneas
+
+Los comentarios son ignorados por Node
+
+## Leer un error
+
+Node cuando hay un error se detiene y lo muestra y de esta manera se leer:
+`R:\...\errores.js:3` <- archivo y número de línea
+`consol.log("hola");` <- la línea con el problema
+`^` <- donde está exactamente
+`ReferenceError: consol is not defined` <- tipo de error y mensaje
+
+## Tipos de error:
+
+SyntaxError Algo está mal escrito: falta una comilla, un paréntesis...
+ReferenceError Usaste un nombre que no existe
