@@ -319,3 +319,18 @@ Node cuando hay un error se detiene y lo muestra y de esta manera se leer:
 
 SyntaxError Algo está mal escrito: falta una comilla, un paréntesis...
 ReferenceError Usaste un nombre que no existe
+
+---
+
+# Lección 1.5 Textos 2: buscar, limpiar, cortar y reemplazar
+
+`includes("x")` El texto contiene x?
+`startsWith("x")` El texto empieza con x?
+`endsWith("x")` El texto termina con x?
+`trim()` Quita los espacios del inicio y el final
+`split("x")` Parte el texto en pedazos cada vez que encuentra x (devuelve un arreglo)
+`slice(inicio, fin)` Corta un pedazo, desde inicio hasta **antes** de fin (`"Carlos".slice(0, 3)` devolvería "Car", y si usamos números negativos, este cuenta desde el final, por ejemplo `"Calos".slice(-2)` nos devolvería "os"). Si no le damos el fin, este cortará hasta el final del texto
+`replace("a", "b")` Cambia la primera a por b
+`replaceAll("a", "b")` Cambia todas
+
+Para tener en cuenta todos distinguen mayúsculas por ende se suelen usar junto a toLowerCase(), por otro lado `trim` es clave en formularios ya que la gente suele poner espacios en los inputs si darse cuenta, y por último tener presente que se pueden encadenar métodos por ejemplo `busqueda.trim().toLowerCase()` primero limpia espacios y luego pone todo en minusculas
