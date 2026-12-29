@@ -6,7 +6,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "presentacion": "node leccion-1-1/presentacion.js",
-    "vacante": "node leccion-1-4/vacante.js"
+    "vacante": "node leccion-1-4/vacante.js",
+    "buscar": "node leccion-1-5/buscador.js"
   },
   "keywords": [],
   "author": "",
